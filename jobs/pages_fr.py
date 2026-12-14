@@ -24,7 +24,7 @@ def nb_mots(titre):
     return len([m for m in titre.split("_") if m])
 
 
-sc = SparkContext(conf=SparkConf().setAppName(f"pages_fr_{jour}"))
+sc = SparkContext(conf=SparkConf().setAppName(f"pages_fr_{jour}").setMaster("spark://spark-master:7077"))
 
 # Vues par article, additionnées sur desktop, mobile et toutes les heures
 articles = (
